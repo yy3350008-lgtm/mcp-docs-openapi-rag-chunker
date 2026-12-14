@@ -1,0 +1,75 @@
+{
+  "title": "MCP & RAG Documentation, Sitemap & OpenAPI Chunker Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "startUrls": {
+      "title": "Start URLs (Docs, llms.txt, sitemap.xml, or openapi.json)",
+      "type": "array",
+      "description": "List of documentation pages, /llms.txt files, sitemap.xml URLs, or OpenAPI/Swagger JSON endpoints to crawl and chunk.",
+      "editor": "requestListSources",
+      "prefill": [
+        { "url": "https://docs.apify.com/platform/actors" }
+      ]
+    },
+    "followSameSectionLinks": {
+      "title": "Follow Same-Section Documentation Links",
+      "type": "boolean",
+      "description": "Automatically discover and crawl internal documentation links under the same host and URL path prefix up to maxPages.",
+      "default": true
+    },
+    "autoDiscoverEcosystemFiles": {
+      "title": "Auto-Discover /llms.txt & /openapi.json",
+      "type": "boolean",
+      "description": "Probe the target origin for /llms.txt and /openapi.json so AI agents capture official machine-readable indexes automatically.",
+      "default": true
+    },
+    "maxPages": {
+      "title": "Max Pages / Specs to Process",
+      "type": "integer",
+      "description": "Maximum number of documentation pages or specification files to fetch in one run.",
+      "default": 4,
+      "minimum": 1,
+      "maximum": 200
+    },
+    "chunkMaxTokens": {
+      "title": "Target Max Tokens per Chunk",
+      "type": "integer",
+      "description": "Maximum estimated token budget per semantic chunk (~4 chars/token). Code blocks are kept intact whenever possible.",
+      "default": 450,
+      "minimum": 100,
+      "maximum": 2000
+    },
+    "chunkOverlapTokens": {
+      "title": "Chunk Overlap Tokens",
+      "type": "integer",
+      "description": "Number of trailing context tokens carried into the next chunk within the same section.",
+      "default": 50,
+      "minimum": 0,
+      "maximum": 400
+    },
+    "pathPrefixFilter": {
+      "title": "Optional URL Path Prefix Filter",
+      "type": "string",
+      "description": "Only crawl discovered links whose URL path starts with this prefix (for example '/docs' or '/api'). Leave empty to auto-scope to each start URL's section.",
+      "editor": "textfield",
+      "default": ""
+    },
+    "includeMcpResourceEnvelope": {
+      "title": "Include MCP Resource Envelope",
+      "type": "boolean",
+      "description": "Attach a Model Context Protocol (MCP) resources/read compatible object (uri, name, mimeType, text, annotations) to every chunk.",
+      "default": true
+    },
+    "proxyConfiguration": {
+      "title": "Proxy Configuration",
+      "type": "object",
+      "description": "Optional Apify Proxy configuration for rate-limited documentation portals.",
+      "editor": "proxy",
+      "default": {
+        "useApifyProxy": false
+      }
+    }
+  },
+  "required": ["startUrls"]
+}

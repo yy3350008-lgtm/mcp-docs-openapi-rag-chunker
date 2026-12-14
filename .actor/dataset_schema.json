@@ -1,0 +1,73 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "title": "MCP & RAG Semantic Chunks Overview",
+      "transformation": {
+        "fields": [
+          "chunkId",
+          "mcpUri",
+          "sourceUrl",
+          "sourceType",
+          "pageTitle",
+          "sectionHeading",
+          "chunkIndex",
+          "estimatedTokens",
+          "hasCodeBlock",
+          "codeLanguages",
+          "contentMarkdown"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "chunkId": {
+            "label": "Vector Chunk ID",
+            "format": "text"
+          },
+          "mcpUri": {
+            "label": "MCP Resource URI",
+            "format": "text"
+          },
+          "sourceUrl": {
+            "label": "Source URL",
+            "format": "link"
+          },
+          "sourceType": {
+            "label": "Source Type",
+            "format": "text"
+          },
+          "pageTitle": {
+            "label": "Page / API Title",
+            "format": "text"
+          },
+          "sectionHeading": {
+            "label": "Section Heading",
+            "format": "text"
+          },
+          "chunkIndex": {
+            "label": "Chunk #",
+            "format": "number"
+          },
+          "estimatedTokens": {
+            "label": "Est. Tokens",
+            "format": "number"
+          },
+          "hasCodeBlock": {
+            "label": "Has Code",
+            "format": "boolean"
+          },
+          "codeLanguages": {
+            "label": "Code Langs",
+            "format": "array"
+          },
+          "contentMarkdown": {
+            "label": "Clean Markdown Chunk",
+            "format": "text"
+          }
+        }
+      }
+    }
+  }
+}

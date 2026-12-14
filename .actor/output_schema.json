@@ -1,0 +1,16 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "MCP & RAG Semantic Chunks Output",
+  "properties": {
+    "chunks": {
+      "type": "string",
+      "title": "RAG & MCP Semantic Chunks Dataset",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "contextBundle": {
+      "type": "string",
+      "title": "Merged LLMS_CONTEXT_BUNDLE.md (Single-File Agent Context)",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/keys/LLMS_CONTEXT_BUNDLE.md"
+    }
+  }
+}

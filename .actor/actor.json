@@ -1,0 +1,18 @@
+{
+  "actorSpecification": 1,
+  "name": "mcp-docs-openapi-rag-chunker",
+  "title": "MCP & RAG Documentation, Sitemap & OpenAPI Chunker",
+  "description": "Convert developer documentation, llms.txt, sitemaps, and OpenAPI/Swagger specs into heading-aware, code-fence-safe Markdown chunks with SHA-256 vector IDs and Model Context Protocol (MCP) resource envelopes for AI Agents, LangChain, LlamaIndex, and Vector DBs.",
+  "version": "0.0",
+  "buildTag": "latest",
+  "minMemoryMbytes": 128,
+  "defaultMemoryMbytes": 256,
+  "maxMemoryMbytes": 1024,
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  }
+}
