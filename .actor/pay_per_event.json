@@ -1,0 +1,17 @@
+{
+  "semantic-rag-chunk": {
+    "eventTitle": "Heading-Aware Semantic RAG / MCP Chunk Generated",
+    "eventDescription": "Charged per code-fence-safe Markdown chunk generated with deterministic SHA-256 vector ID and Model Context Protocol (MCP) resources/read envelope ($0.50 per 1,000 chunks).",
+    "eventPriceUsd": 0.0005
+  },
+  "openapi-spec-parsed": {
+    "eventTitle": "OpenAPI / Swagger Specification Parsed",
+    "eventDescription": "Charged per OpenAPI 3.x or Swagger 2.0 specification converted into structured endpoint-by-endpoint agent tool documentation ($3.00 per 1,000 specs).",
+    "eventPriceUsd": 0.003
+  },
+  "context-bundle-compiled": {
+    "eventTitle": "Single-File LLMS_CONTEXT_BUNDLE.md Compiled",
+    "eventDescription": "Charged once per run when a merged single-file LLM context bundle is compiled and saved to Key-Value Store.",
+    "eventPriceUsd": 0.002
+  }
+}

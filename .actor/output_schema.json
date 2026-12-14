@@ -11,6 +11,11 @@
       "type": "string",
       "title": "Merged LLMS_CONTEXT_BUNDLE.md (Single-File Agent Context)",
       "template": "{{links.apiDefaultKeyValueStoreUrl}}/keys/LLMS_CONTEXT_BUNDLE.md"
+    },
+    "billingTelemetry": {
+      "type": "string",
+      "title": "Pay-Per-Event Billing & Unit Telemetry (BILLING_TELEMETRY.json)",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/keys/BILLING_TELEMETRY.json"
     }
   }
 }

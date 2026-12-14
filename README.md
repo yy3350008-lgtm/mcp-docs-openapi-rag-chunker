@@ -54,3 +54,13 @@ Turn developer documentation portals (Docusaurus, Mintlify, GitBook, Nextra, Vit
 
 - **Apify MCP Server (`@apify/actors-mcp-server`)**: Expose this Actor directly as an on-demand documentation & OpenAPI ingestion tool for Claude Desktop, Cursor, or custom AI agents.
 - **Vector Databases**: Upsert `chunkId` as primary ID, `contentMarkdown` for embedding, and `headingPath` / `sourceUrl` / `codeLanguages` as filterable metadata.
+
+## Transparent Pay-Per-Event (PPE) Pricing
+
+| Event | Unit Price | Per 1,000 Units | When Charged |
+| --- | --- | --- | --- |
+| `semantic-rag-chunk` | `$0.0005` | `$0.50` | Per heading-aware, code-fence-safe Markdown chunk with SHA-256 ID & MCP envelope |
+| `openapi-spec-parsed` | `$0.003` | `$3.00` | Per OpenAPI 3.x / Swagger 2.0 specification converted into structured tool docs |
+| `context-bundle-compiled` | `$0.002` | `$2.00` | Once per run when `LLMS_CONTEXT_BUNDLE.md` is compiled |
+
+Every run writes `BILLING_TELEMETRY.json` to Key-Value Store and honors your Apify `Maximum cost per run` budget limit.

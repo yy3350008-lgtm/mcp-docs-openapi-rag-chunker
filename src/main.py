@@ -10,6 +10,7 @@ from urllib.parse import urlparse
 import httpx
 from apify import Actor
 
+from .billing import PPEBillingManager
 from .chunker import (
     build_semantic_chunks,
     detect_source_type,
@@ -66,6 +67,7 @@ def _derive_section_prefix(url: str, explicit_prefix: str) -> str:
 
 async def main() -> None:
     async with Actor:
+        billing = PPEBillingManager("ponderable_zeitgeist/mcp-docs-openapi-rag-chunker")
         actor_input: dict[str, Any] = await Actor.get_input() or {}
         raw_urls = actor_input.get("startUrls") or [
             {"url": "https://docs.apify.com/platform/actors"}
@@ -107,7 +109,6 @@ async def main() -> None:
                 for eco_path in ("/llms.txt", "/openapi.json"):
                     eco_url = normalize_url(origin + eco_path)
                     if eco_url and eco_url not in queued_or_seen:
-                        # Appended after primary start URLs so explicit startUrls always take priority
                         queue.append((eco_url, sec_prefix))
                         queued_or_seen.add(eco_url)
 
@@ -126,7 +127,7 @@ async def main() -> None:
         processed_sources: list[dict[str, Any]] = []
 
         async with httpx.AsyncClient(**client_kwargs) as client:
-            while queue and pages_processed < max_pages:
+            while queue and pages_processed < max_pages and not billing.budget_limit_reached:
                 current_url, section_prefix = queue.popleft()
                 is_probe = current_url.endswith(("/llms.txt", "/openapi.json")) and len(processed_sources) > 0
 
@@ -146,7 +147,6 @@ async def main() -> None:
                 content_type = resp.headers.get("content-type", "")
                 body_text = resp.text
 
-                # Ignore HTML soft-404 pages returned for /llms.txt or /openapi.json probes
                 if current_url.endswith("/openapi.json") and "json" not in content_type.lower() and not body_text.lstrip().startswith("{"):
                     continue
                 if current_url.endswith("/llms.txt") and "<html" in body_text[:500].lower():
@@ -197,10 +197,25 @@ async def main() -> None:
                 if not chunks:
                     continue
 
-                await Actor.push_data(chunks)
+                if source_type == "openapi_json":
+                    if not await billing.charge_event("openapi-spec-parsed", count=1, idempotency_key=f"oas:{final_url}"):
+                        break
+
+                accepted_chunks: list[dict[str, Any]] = []
+                for ch in chunks:
+                    cid = str(ch.get("chunkId") or len(accepted_chunks))
+                    can_cont = await billing.charge_event("semantic-rag-chunk", count=1, idempotency_key=f"chk:{cid}")
+                    accepted_chunks.append(ch)
+                    if not can_cont:
+                        break
+
+                if not accepted_chunks:
+                    break
+
+                await Actor.push_data(accepted_chunks)
                 pages_processed += 1
-                page_tok = sum(c["estimatedTokens"] for c in chunks)
-                total_chunks_pushed += len(chunks)
+                page_tok = sum(c["estimatedTokens"] for c in accepted_chunks)
+                total_chunks_pushed += len(accepted_chunks)
                 total_tokens += page_tok
 
                 processed_sources.append(
@@ -208,16 +223,16 @@ async def main() -> None:
                         "url": final_url,
                         "sourceType": source_type,
                         "pageTitle": page_title,
-                        "chunks": len(chunks),
+                        "chunks": len(accepted_chunks),
                         "estimatedTokens": page_tok,
                     }
                 )
                 bundle_parts.append(
                     f"<!-- SOURCE: {final_url} ({source_type}) -->\n"
-                    + "\n\n".join(c["contentMarkdown"] for c in chunks)
+                    + "\n\n".join(c["contentMarkdown"] for c in accepted_chunks)
                 )
 
-                if follow_links and pages_processed < max_pages:
+                if follow_links and pages_processed < max_pages and not billing.budget_limit_reached:
                     base_host = urlparse(final_url).netloc.lower()
                     for link in discovered_links:
                         if link in queued_or_seen:
@@ -230,9 +245,12 @@ async def main() -> None:
                         if section_prefix and section_prefix != "/" and not lp.path.startswith(section_prefix):
                             continue
                         queued_or_seen.add(link)
-                        # Insert discovered docs ahead of low-priority ecosystem probes
                         queue.appendleft((link, section_prefix))
 
+        if bundle_parts and not billing.budget_limit_reached:
+            await billing.charge_event("context-bundle-compiled", count=1, idempotency_key="bundle:final")
+
+        bill_summary = await billing.flush_telemetry()
         summary = {
             "generatedAt": datetime.now(timezone.utc).isoformat(),
             "pagesProcessed": pages_processed,
@@ -240,6 +258,7 @@ async def main() -> None:
             "totalEstimatedTokens": total_tokens,
             "chunkMaxTokens": chunk_max_tokens,
             "chunkOverlapTokens": chunk_overlap_tokens,
+            "billing": bill_summary,
             "sources": processed_sources,
         }
         await Actor.set_value("RUN_SUMMARY.json", summary)
@@ -249,5 +268,6 @@ async def main() -> None:
             content_type="text/markdown; charset=utf-8",
         )
         Actor.log.info(
-            f"Completed: {pages_processed} pages/specs -> {total_chunks_pushed} semantic MCP/RAG chunks ({total_tokens} est. tokens)."
+            f"Completed: {pages_processed} pages/specs -> {total_chunks_pushed} semantic MCP/RAG chunks "
+            f"({total_tokens} est. tokens) [{bill_summary['billingMode']}]."
         )
