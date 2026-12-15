@@ -64,3 +64,44 @@ Turn developer documentation portals (Docusaurus, Mintlify, GitBook, Nextra, Vit
 | `context-bundle-compiled` | `$0.002` | `$2.00` | Once per run when `LLMS_CONTEXT_BUNDLE.md` is compiled |
 
 Every run writes `BILLING_TELEMETRY.json` to Key-Value Store and honors your Apify `Maximum cost per run` budget limit.
+
+## Quick Start: API & MCP Agent Integration
+
+### 1. Call via Python (`apify-client`)
+```python
+from apify_client import ApifyClient
+
+client = ApifyClient("YOUR_APIFY_API_TOKEN")
+run = client.actor("ponderable_zeitgeist/mcp-docs-openapi-rag-chunker").call(run_input={
+  "startUrls": [
+    {
+      "url": "https://docs.apify.com/llms.txt"
+    }
+  ],
+  "maxPages": 10,
+  "chunkTargetTokens": 500
+})
+
+for item in client.dataset(run["defaultDatasetId"]).iterate_items():
+    print(item)
+```
+
+### 2. Connect directly to Claude Desktop, Cursor, or Windsurf via Apify MCP
+Every input field is strictly typed for zero-hallucination AI Agent tool calling via `https://mcp.apify.com`:
+```json
+{
+  "mcpServers": {
+    "apify-mcp-docs-openapi-rag-chunker": {
+      "url": "https://mcp.apify.com/sse?actors=ponderable_zeitgeist/mcp-docs-openapi-rag-chunker",
+      "headers": {
+        "Authorization": "Bearer YOUR_APIFY_API_TOKEN"
+      }
+    }
+  }
+}
+```
+
+### 3. Scheduled Automation & Custom Enterprise Pipelines
+- **n8n / Make / Zapier Webhooks**: Pair with Apify Schedules to push structured JSON alerts directly into Slack, HubSpot, Salesforce, Clay, or Airtable.
+- **Search Tags**: Documentation to Markdown RAG chunker, OpenAPI & Swagger to AI agent tools converter, llms.txt & sitemap vector DB ingestion, LangChain LlamaIndex MCP server chunker.
+

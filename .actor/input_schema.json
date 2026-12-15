@@ -9,7 +9,14 @@
       "description": "List of documentation pages, /llms.txt files, sitemap.xml URLs, or OpenAPI/Swagger JSON endpoints to crawl and chunk.",
       "editor": "requestListSources",
       "prefill": [
-        { "url": "https://docs.apify.com/platform/actors" }
+        {
+          "url": "https://docs.apify.com/platform/actors"
+        }
+      ],
+      "default": [
+        {
+          "url": "https://docs.apify.com/platform/actors"
+        }
       ]
     },
     "followSameSectionLinks": {
@@ -71,5 +78,7 @@
       }
     }
   },
-  "required": ["startUrls"]
+  "required": [
+    "startUrls"
+  ]
 }
