@@ -1,6 +1,37 @@
-# MCP & RAG Documentation, Sitemap & OpenAPI Chunker
+# Docs, Sitemap & OpenAPI to Markdown RAG & MCP Chunker
 
-Turn developer documentation portals (Docusaurus, Mintlify, GitBook, Nextra, VitePress, MkDocs, ReadTheDocs), `/llms.txt` indexes, `sitemap.xml` feeds, and OpenAPI / Swagger specifications (`openapi.json`) into **heading-aware, code-fence-safe Markdown chunks** ready for **Model Context Protocol (MCP) servers**, **LangChain**, **LlamaIndex**, and vector databases (**Pinecone, Qdrant, Weaviate, Milvus, pgvector**).
+Convert **developer documentation portals (Docusaurus, Mintlify, GitBook, Nextra, VitePress, MkDocs), `/llms.txt` indexes, `sitemap.xml` feeds, and OpenAPI / Swagger (`openapi.json`) specs** into **heading-aware, code-fence-safe Markdown chunks** at **$0.50 per 1,000 chunks** — using pure async HTTP (`128–256 MB` RAM, **zero headless browser overhead**).
+
+> **Zero-Config 1-Click Test**: Click **Start** with the default `docs.apify.com` input to crawl internal docs links, preserve fenced code blocks intact, and generate SHA-256 vector chunks + `MCP_RESOURCES.json` in seconds.
+
+## Real Output Sample (Dataset Row + Preview Table)
+
+| Vector Chunk ID | MCP Resource URI | Source Type | Page Title | Section Heading | Chunk # | Est. Tokens | Has Code | Languages |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `chk_8f31c9a402e1` | `mcp://docs.apify.com/platform/actors#0` | `html_docs` | Actors — Apify Documentation | Running Actors via API | `0` | `318` | `true` | `bash, python` |
+| `chk_4d92b7e110c8` | `mcp://petstore3.swagger.io/api/v3/openapi.json#2` | `openapi_spec` | Swagger Petstore 3.0 | `POST /pet` — Add a new pet | `2` | `264` | `true` | `json` |
+
+```json
+{
+  "chunkId": "chk_8f31c9a402e1b7d5",
+  "sha256Hash": "8f31c9a402e1b7d5c6094a21f8e30d19b4c271a8e0f5d3129a7c6b4e102f9d83",
+  "mcpUri": "mcp://docs.apify.com/platform/actors#0",
+  "sourceUrl": "https://docs.apify.com/platform/actors",
+  "sourceType": "html_docs",
+  "pageTitle": "Actors — Apify Documentation",
+  "sectionHeading": "Actors > Running Actors via API",
+  "chunkIndex": 0,
+  "estimatedTokens": 318,
+  "hasCodeBlock": true,
+  "codeLanguages": ["bash", "python"],
+  "contentMarkdown": "## Running Actors via API\n\nTrigger any Actor run asynchronously or synchronously via REST API v2:\n\n```bash\ncurl -X POST https://api.apify.com/v2/acts/apify~hello-world/runs?token=<APIFY_TOKEN>\n```",
+  "mcpEnvelope": {
+    "uri": "mcp://docs.apify.com/platform/actors#0",
+    "name": "Actors — Running Actors via API (Chunk 0)",
+    "mimeType": "text/markdown"
+  }
+}
+```
 
 ## Key Capabilities
 

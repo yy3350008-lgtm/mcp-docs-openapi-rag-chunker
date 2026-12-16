@@ -1,11 +1,16 @@
 {
   "actorSpecification": 1,
   "name": "mcp-docs-openapi-rag-chunker",
-  "title": "MCP & RAG Documentation, Sitemap & OpenAPI Chunker",
-  "description": "Convert developer documentation, llms.txt, sitemaps, and OpenAPI/Swagger specs into heading-aware, code-fence-safe Markdown chunks with SHA-256 vector IDs and Model Context Protocol (MCP) resource envelopes for AI Agents, LangChain, LlamaIndex, and Vector DBs.",
+  "title": "Docs, Sitemap & OpenAPI to Markdown RAG & MCP Chunker",
+  "description": "Convert developer docs, /llms.txt, sitemaps & OpenAPI/Swagger specs into code-fence-safe Markdown chunks ($0.50/1K) with SHA-256 vector IDs & MCP resource envelopes for AI Agents, LangChain & LlamaIndex.",
   "version": "0.0",
   "buildTag": "latest",
-  "categories": ["AI", "MCP_SERVERS", "DEVELOPER_TOOLS", "OPEN_SOURCE"],
+  "categories": [
+    "AI",
+    "MCP_SERVERS",
+    "DEVELOPER_TOOLS",
+    "OPEN_SOURCE"
+  ],
   "minMemoryMbytes": 128,
   "defaultMemoryMbytes": 256,
   "maxMemoryMbytes": 1024,
