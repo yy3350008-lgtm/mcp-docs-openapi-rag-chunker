@@ -2,6 +2,8 @@
 
 Convert **developer documentation portals (Docusaurus, Mintlify, GitBook, Nextra, VitePress, MkDocs), `/llms.txt` indexes, `sitemap.xml` feeds, and OpenAPI / Swagger (`openapi.json`) specs** into **heading-aware, code-fence-safe Markdown chunks** at **$0.50 per 1,000 chunks** — using pure async HTTP (`128–256 MB` RAM, **zero headless browser overhead**).
 
+> **Free Tier Calculator**: Apify's **$5.00/mo free Starter credit** covers **10,000 heading-aware Markdown RAG/MCP chunks/month** or **1,660 OpenAPI specs** (the prefilled `docs.apify.com/llms.txt` 1-Click test costs **<$0.01** — no credit card required).
+
 > **Zero-Config 1-Click Test**: Click **Start** with the default `docs.apify.com` input to crawl internal docs links, preserve fenced code blocks intact, and generate SHA-256 vector chunks + `MCP_RESOURCES.json` in seconds.
 
 ## Real Output Sample (Dataset Row + Preview Table)
@@ -110,7 +112,7 @@ run = client.actor("ponderable_zeitgeist/mcp-docs-openapi-rag-chunker").call(run
     }
   ],
   "maxPages": 10,
-  "chunkTargetTokens": 500
+  "chunkMaxTokens": 500
 })
 
 for item in client.dataset(run["defaultDatasetId"]).iterate_items():
@@ -130,6 +132,11 @@ Every input field is strictly typed for zero-hallucination AI Agent tool calling
     }
   }
 }
+```
+
+Or add in 1 command via **Claude Code CLI**:
+```bash
+claude mcp add --transport sse apify-mcp-docs-openapi-rag-chunker "https://mcp.apify.com/sse?actors=ponderable_zeitgeist/mcp-docs-openapi-rag-chunker" --header "Authorization: Bearer YOUR_APIFY_API_TOKEN"
 ```
 
 ### 3. Scheduled Automation & Custom Enterprise Pipelines

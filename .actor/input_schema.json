@@ -37,7 +37,8 @@
       "description": "Maximum number of documentation pages or specification files to fetch in one run.",
       "default": 4,
       "minimum": 1,
-      "maximum": 200
+      "maximum": 200,
+      "prefill": 10
     },
     "chunkMaxTokens": {
       "title": "Target Max Tokens per Chunk",
@@ -45,7 +46,8 @@
       "description": "Maximum estimated token budget per semantic chunk (~4 chars/token). Code blocks are kept intact whenever possible.",
       "default": 450,
       "minimum": 100,
-      "maximum": 2000
+      "maximum": 2000,
+      "prefill": 500
     },
     "chunkOverlapTokens": {
       "title": "Chunk Overlap Tokens",
@@ -53,7 +55,8 @@
       "description": "Number of trailing context tokens carried into the next chunk within the same section.",
       "default": 50,
       "minimum": 0,
-      "maximum": 400
+      "maximum": 400,
+      "prefill": 60
     },
     "pathPrefixFilter": {
       "title": "Optional URL Path Prefix Filter",
