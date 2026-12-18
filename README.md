@@ -1,4 +1,4 @@
-# Docs, Sitemap & OpenAPI to Markdown RAG & MCP Chunker
+# Website Docs, Sitemap & OpenAPI to Markdown Chunker
 
 Convert **developer documentation portals (Docusaurus, Mintlify, GitBook, Nextra, VitePress, MkDocs), `/llms.txt` indexes, `sitemap.xml` feeds, and OpenAPI / Swagger (`openapi.json`) specs** into **heading-aware, code-fence-safe Markdown chunks** at **$0.50 per 1,000 chunks** — using pure async HTTP (`128–256 MB` RAM, **zero headless browser overhead**).
 
@@ -50,38 +50,6 @@ Convert **developer documentation portals (Docusaurus, Mintlify, GitBook, Nextra
    - Generates deterministic SHA-256 `chunkId` and `contentSha256` hashes for zero-duplicate incremental re-indexing.
    - Outputs an MCP `resources/read`-compatible object (`mcpResource` with `uri` like `mcp://docs/docs.apify.com/platform-actors#chunk-1`, `mimeType: "text/markdown"`, `text`, and `annotations`).
    - Writes a merged `LLMS_CONTEXT_BUNDLE.md` and `RUN_SUMMARY.json` to the run's Key-Value Store for instant single-file pasting into Claude, Cursor, Windsurf, or Gemini.
-
-## Example Output Item
-
-```json
-{
-  "chunkId": "chk_7f83b1657ff1fc53",
-  "mcpUri": "mcp://docs/docs.apify.com/platform-actors#chunk-0",
-  "sourceUrl": "https://docs.apify.com/platform/actors",
-  "sourceType": "html_docs",
-  "pageTitle": "Actors | Apify Documentation",
-  "headingPath": ["Actors", "What is an Actor?"],
-  "sectionHeading": "What is an Actor?",
-  "chunkIndex": 0,
-  "totalPageChunks": 4,
-  "estimatedTokens": 284,
-  "charCount": 1136,
-  "hasCodeBlock": true,
-  "codeLanguages": ["javascript", "python"],
-  "contentSha256": "7f83b1657ff1fc53b92dc18148a1d65dfc2d4b1fa3d677284addd200126d9069",
-  "contentMarkdown": "# Actors > What is an Actor?\n\nActors are serverless cloud programs...",
-  "mcpResource": {
-    "uri": "mcp://docs/docs.apify.com/platform-actors#chunk-0",
-    "name": "Actors - What is an Actor? (Chunk 1/4)",
-    "mimeType": "text/markdown",
-    "text": "# Actors > What is an Actor?\n\nActors are serverless cloud programs...",
-    "annotations": {
-      "audience": ["assistant"],
-      "priority": 0.9
-    }
-  }
-}
-```
 
 ## Quick Integrations
 
